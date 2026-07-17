@@ -1,0 +1,598 @@
+<title>Protocolo 47 — Manual de usuario</title>
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-alt: #edeff3;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --border: #d9dce2;
+    --accent: #2e5aac;
+    --accent-soft: #e6ecf7;
+    --good: #1f8a5f;
+    --good-soft: #e3f3ec;
+    --warn: #a3730a;
+    --warn-soft: #faf1de;
+    --critical: #b23b3b;
+    --critical-soft: #f8e9e9;
+    --code-bg: #eef1f5;
+    --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 8px 24px rgba(27,34,44,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d;
+      --surface: #1a202b;
+      --surface-alt: #212836;
+      --text: #e7eaee;
+      --muted: #98a1b0;
+      --border: #2b3342;
+      --accent: #7ba0ec;
+      --accent-soft: #202b42;
+      --good: #4fbf87;
+      --good-soft: #163229;
+      --warn: #d9a441;
+      --warn-soft: #352a10;
+      --critical: #e27272;
+      --critical-soft: #35181a;
+      --code-bg: #1f2735;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161d;
+    --surface: #1a202b;
+    --surface-alt: #212836;
+    --text: #e7eaee;
+    --muted: #98a1b0;
+    --border: #2b3342;
+    --accent: #7ba0ec;
+    --accent-soft: #202b42;
+    --good: #4fbf87;
+    --good-soft: #163229;
+    --warn: #d9a441;
+    --warn-soft: #352a10;
+    --critical: #e27272;
+    --critical-soft: #35181a;
+    --code-bg: #1f2735;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-alt: #edeff3;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --border: #d9dce2;
+    --accent: #2e5aac;
+    --accent-soft: #e6ecf7;
+    --good: #1f8a5f;
+    --good-soft: #e3f3ec;
+    --warn: #a3730a;
+    --warn-soft: #faf1de;
+    --critical: #b23b3b;
+    --critical-soft: #f8e9e9;
+    --code-bg: #eef1f5;
+    --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 8px 24px rgba(27,34,44,0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    font-weight: 400;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  code, .mono, .code-chip, table.data td.mono {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 780px);
+    justify-content: center;
+    gap: 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+  }
+
+  .toc {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    height: fit-content;
+  }
+
+  .toc-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .toc-brand .mark {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 15px;
+  }
+  .toc-brand .name { font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em; }
+  .toc-brand .sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .toc nav { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--border); padding-left: 14px; }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 7px 0;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    border-left: 2px solid transparent;
+    margin-left: -15px;
+    padding-left: 13px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .toc a .n { font-size: 11px; color: var(--muted); min-width: 16px; }
+  .toc a.active .n { color: var(--accent); }
+
+  .toc .meta { margin-top: 28px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  .toc .meta strong { color: var(--text); }
+
+  main { min-width: 0; }
+
+  header.cover {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  header.cover .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  header.cover h1 { font-size: 36px; margin: 0 0 12px; }
+  header.cover p.lede { font-size: 16.5px; color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .role-badge {
+    font-size: 12px; padding: 4px 10px; border-radius: 100px;
+    background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+  }
+
+  section.module {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+  section.module .module-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 6px;
+  }
+  section.module .module-head .idx {
+    font-family: Georgia, serif;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  section.module h2 { font-size: 24px; margin: 0; }
+  section.module .path {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  section.module > p.desc { color: var(--text); max-width: 68ch; margin: 0 0 20px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.data th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 10px 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data td {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.mono { font-size: 12.5px; color: var(--muted); }
+  .table-scroll { overflow-x: auto; }
+
+  ol.steps { margin: 0; padding-left: 20px; }
+  ol.steps li { margin-bottom: 8px; padding-left: 4px; }
+  ol.steps li::marker { color: var(--accent); font-family: Georgia, serif; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px;
+    white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.critical { background: var(--critical-soft); color: var(--critical); }
+  .pill.muted { background: var(--surface-alt); color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 14px 0 0; }
+  .legend .item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+
+  .callout {
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 16px 0;
+    border: 1px solid transparent;
+  }
+  .callout.warn { background: var(--warn-soft); color: var(--text); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .callout.critical { background: var(--critical-soft); color: var(--text); border-color: color-mix(in srgb, var(--critical) 35%, transparent); }
+  .callout strong { color: var(--critical); }
+  .callout.warn strong { color: var(--warn); }
+
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 20px; }
+  .field { font-size: 13.5px; }
+  .field dt { font-weight: 600; margin-bottom: 2px; }
+  .field dd { margin: 0; color: var(--muted); }
+
+  .roles-table td:nth-child(2) { white-space: nowrap; }
+
+  footer.doc-footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; margin-bottom: 32px; }
+    .toc nav { flex-direction: row; flex-wrap: wrap; border-left: none; padding-left: 0; gap: 12px; }
+    .toc a { border-left: none; margin-left: 0; padding-left: 0; border-bottom: 2px solid transparent; }
+    .toc a.active { border-bottom-color: var(--accent); }
+  }
+</style>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-brand">
+      <div class="mark">47</div>
+      <div>
+        <div class="name">Protocolo 47</div>
+        <div class="sub">Enterprise Security</div>
+      </div>
+    </div>
+    <nav id="tocNav">
+      <a href="#resumen"><span class="n">01</span>Resumen</a>
+      <a href="#vivo"><span class="n">02</span>En vivo</a>
+      <a href="#camaras"><span class="n">03</span>Cámaras</a>
+      <a href="#personas"><span class="n">04</span>Personas</a>
+      <a href="#eventos"><span class="n">05</span>Eventos</a>
+      <a href="#historico"><span class="n">06</span>Histórico</a>
+      <a href="#administracion"><span class="n">07</span>Administración</a>
+    </nav>
+    <div class="meta">
+      Documentado a partir de una sesión en vivo del panel.<br><br>
+      <strong>Nota:</strong> las capturas no pudieron incrustarse como imágenes; cada pantalla se describe en detalle con sus campos y acciones.
+    </div>
+  </aside>
+
+  <main>
+    <header class="cover">
+      <div class="eyebrow">Manual de usuario</div>
+      <h1>Protocolo 47</h1>
+      <p class="lede">Plataforma de identificación facial sobre streams RTSP. Cotejo continuo en tiempo real sobre hasta cinco cámaras simultáneas, con evidencia auditable y datos biométricos cifrados conforme a RGPD.</p>
+      <div class="badge-row">
+        <span class="role-badge">Rol: Administrador</span>
+        <span class="role-badge">Rol: Operador</span>
+        <span class="role-badge">Rol: Consulta</span>
+      </div>
+    </header>
+
+    <section class="module" id="resumen">
+      <div class="module-head"><span class="idx">01</span><h2>Resumen</h2></div>
+      <p class="path">Panel principal · primera pantalla al iniciar sesión</p>
+      <p class="desc">Vista general del estado del sistema en el rango de tiempo elegido (1h / 24h / 7d / 30d): salud de cámaras, volumen de detecciones y consumo de cómputo del motor de reconocimiento.</p>
+
+      <div class="card">
+        <h3>Indicadores</h3>
+        <div class="field-grid">
+          <div class="field"><dt>Cámaras online</dt><dd>Conectadas frente al total configurado</dd></div>
+          <div class="field"><dt>Identificaciones hoy</dt><dd>Coincidencias positivas contra personas registradas</dd></div>
+          <div class="field"><dt>Detecciones hoy</dt><dd>Rostros detectados, con o sin coincidencia</dd></div>
+          <div class="field"><dt>Detecciones última hora</dt><dd>Volumen reciente, ventana de 60 minutos</dd></div>
+          <div class="field"><dt>CPU del reconocimiento</dt><dd>Núcleos consumidos por el motor de IA en conjunto</dd></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Estado de cámaras</h3>
+        <p style="margin:0 0 4px; color:var(--muted); font-size:13.5px;">Tabla con cámara, ubicación, estado y última detección. Los estados posibles:</p>
+        <div class="legend">
+          <span class="item"><span class="pill good">Conectada</span></span>
+          <span class="item"><span class="pill warn">Reconectando</span></span>
+          <span class="item"><span class="pill critical">Caída</span></span>
+          <span class="item"><span class="pill muted">Inactiva</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Consumo por cámara</h3>
+        <p style="margin:0; color:var(--muted); font-size:13.5px;">Cada cámara corre como un proceso independiente (100 % = 1 núcleo). Por cámara se reporta: CPU, RAM, FPS efectivo, tiempo de detección y tiempo de embedding, más un histórico de CPU de la última hora.</p>
+      </div>
+
+      <div class="card">
+        <h3>Identificaciones en vivo</h3>
+        <p style="margin:0; color:var(--muted); font-size:13.5px;">Feed en vivo con la miniatura de cada rostro detectado, nombre de la persona (o «Desconocido»), cámara de origen y tiempo transcurrido desde la detección.</p>
+      </div>
+    </section>
+
+    <section class="module" id="vivo">
+      <div class="module-head"><span class="idx">02</span><h2>En vivo</h2></div>
+      <p class="path">/vivo</p>
+      <p class="desc">Visor en cuadrícula de las señales RTSP en tiempo real, una tarjeta por cámara.</p>
+      <div class="card">
+        <h3>Cada tarjeta muestra</h3>
+        <ol class="steps">
+          <li>Nombre de la cámara y ubicación asignada.</li>
+          <li>Estado de la señal: <span class="pill good">LIVE</span>, o bien <span class="pill muted">Sin señal</span> con «Esperando frames…» / «Conectando…» mientras se restablece.</li>
+          <li>Botón <strong>Ampliar</strong> para ver esa cámara a pantalla completa.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="module" id="camaras">
+      <div class="module-head"><span class="idx">03</span><h2>Cámaras</h2></div>
+      <p class="path">/camaras</p>
+      <p class="desc">Alta, edición y baja de las fuentes RTSP que alimentan el motor de reconocimiento.</p>
+
+      <div class="card">
+        <h3>Listado</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <tr><th>Columna</th><th>Contenido</th></tr>
+            <tr><td>Cámara</td><td>Nombre asignado</td></tr>
+            <tr><td>Ubicación</td><td>Sede o zona</td></tr>
+            <tr><td>URL RTSP</td><td>Dirección del stream (enmascarada en el listado)</td></tr>
+            <tr><td>Resolución / FPS</td><td>Parámetros del stream entrante</td></tr>
+            <tr><td>Estado</td><td>Conectada / Reconectando / Caída / Inactiva</td></tr>
+            <tr><td>Última detección</td><td>Tiempo transcurrido desde el último rostro detectado</td></tr>
+            <tr><td>Acciones</td><td>Editar / probar conexión · Pausar · Eliminar</td></tr>
+          </table>
+        </div>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13px;">Filtros disponibles: búsqueda por nombre, estado y ubicación. Paginación de 25, 50 o 100 filas.</p>
+      </div>
+
+      <div class="card">
+        <h3>Añadir / editar cámara</h3>
+        <dl class="field-grid">
+          <div class="field"><dt>Nombre</dt><dd>Identificador visible en toda la app</dd></div>
+          <div class="field"><dt>URL RTSP (principal)</dt><dd>Stream de alta resolución; de aquí se toma la evidencia</dd></div>
+          <div class="field"><dt>URL substream (opcional)</dt><dd>Stream de menor resolución para analizar con menos CPU; si se deja vacío, todo corre sobre el principal</dd></div>
+          <div class="field"><dt>Usuario / contraseña (opcional)</dt><dd>Credenciales de la cámara, si el RTSP las requiere</dd></div>
+          <div class="field"><dt>Ubicación</dt><dd>Sede o zona asignada</dd></div>
+          <div class="field"><dt>FPS objetivo</dt><dd>Cuadros por segundo a procesar</dd></div>
+        </dl>
+        <p style="margin:14px 0 0; color:var(--muted); font-size:13.5px;">El botón <strong>Probar conexión</strong> valida el RTSP antes de guardar los cambios.</p>
+      </div>
+    </section>
+
+    <section class="module" id="personas">
+      <div class="module-head"><span class="idx">04</span><h2>Personas</h2></div>
+      <p class="path">/personas</p>
+      <p class="desc">Galería de personas registradas contra las que el sistema coteja cada rostro detectado.</p>
+
+      <div class="card">
+        <h3>Filtros de la galería</h3>
+        <p style="margin:0; color:var(--muted); font-size:13.5px;">Búsqueda por nombre, categoría y estado.</p>
+      </div>
+
+      <div class="card">
+        <h3>Registrar persona</h3>
+        <dl class="field-grid">
+          <div class="field"><dt>Nombre completo</dt><dd>—</dd></div>
+          <div class="field"><dt>Identificador externo (opcional)</dt><dd>Código propio, p. ej. de nómina</dd></div>
+          <div class="field"><dt>Categoría</dt><dd>Empleado · Autorizado · Lista de interés</dd></div>
+          <div class="field"><dt>Notas (opcional)</dt><dd>Observaciones libres</dd></div>
+          <div class="field"><dt>Imágenes de rostro</dt><dd>Arrastrar o subir JPG/PNG, rostro frontal nítido, máx. 5 MB</dd></div>
+        </dl>
+        <p style="margin:14px 0 0; color:var(--muted); font-size:13.5px;">Al guardar, el sistema genera los <em>embeddings</em> faciales que se usan para el cotejo automático.</p>
+      </div>
+    </section>
+
+    <section class="module" id="eventos">
+      <div class="module-head"><span class="idx">05</span><h2>Eventos</h2></div>
+      <p class="path">/eventos · Eventos de identificación</p>
+      <p class="desc">Cada rostro detectado genera un evento, tenga o no coincidencia con la galería de personas.</p>
+
+      <div class="card">
+        <h3>Indicadores del rango elegido</h3>
+        <div class="field-grid">
+          <div class="field"><dt>Eventos hoy</dt><dd>Total de rostros detectados</dd></div>
+          <div class="field"><dt>Positivos</dt><dd>Con coincidencia por encima del umbral</dd></div>
+          <div class="field"><dt>Webhooks entregados</dt><dd>Notificaciones salientes confirmadas</dd></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Listado</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:13.5px;">Miniatura, ID de evento, persona (o «Desconocido»), cámara, fecha y hora, score de coincidencia y estado del webhook. Filtrable por cámara, estado y texto libre; exportable.</p>
+      </div>
+
+      <div class="card">
+        <h3>Detalle de un evento</h3>
+        <ol class="steps">
+          <li>Imagen de evidencia con el recuadro del rostro detectado.</li>
+          <li>Comparativa de rostros: el rostro detectado junto al de la persona candidata (o «sin coincidencia»).</li>
+          <li>Score de coincidencia frente al umbral configurado.</li>
+          <li>Metadatos: cámara, fecha y hora, UUID del evento.</li>
+          <li>Acciones: <strong>Ver persona</strong>, <strong>Marcar revisado</strong>, <strong>Descargar evidencia</strong>.</li>
+        </ol>
+        <div class="callout warn"><strong>Aviso legal.</strong> La evidencia biométrica se almacena cifrada y su retención sigue la política RGPD configurada en Administración.</div>
+      </div>
+    </section>
+
+    <section class="module" id="historico">
+      <div class="module-head"><span class="idx">06</span><h2>Histórico</h2></div>
+      <p class="path">/historico · Histórico de detecciones</p>
+      <p class="desc">Registro completo y acumulado de todas las detecciones, con herramientas de búsqueda retroactiva.</p>
+
+      <div class="card">
+        <h3>Filtros y exportación</h3>
+        <p style="margin:0; color:var(--muted); font-size:13.5px;">Rango de fechas, cámara y estado, con exportación a CSV.</p>
+      </div>
+
+      <div class="card">
+        <h3>Cotejo posterior</h3>
+        <p style="margin:0; color:var(--muted); font-size:13.5px;">Permite subir una imagen suelta y buscar coincidencias contra todo el histórico de detecciones ya almacenado — útil para investigar una identidad después de los hechos.</p>
+      </div>
+
+      <div class="card">
+        <h3>Resumen y listado</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:13.5px;">Total de detecciones, cuántas quedaron identificadas frente a desconocidas, y un gráfico de volumen por día. La tabla detalla ID, fecha y hora, cámara, estado, persona y score, con acceso al detalle de cada una.</p>
+      </div>
+    </section>
+
+    <section class="module" id="administracion">
+      <div class="module-head"><span class="idx">07</span><h2>Administración</h2></div>
+      <p class="path">/administracion · cinco pestañas</p>
+      <p class="desc">Configuración del sistema: acceso, sensibilidad del reconocimiento, retención de datos, notificaciones y trazabilidad.</p>
+
+      <div class="card">
+        <h3>Usuarios y roles</h3>
+        <div class="table-scroll">
+          <table class="data roles-table">
+            <tr><th>Rol</th><th>Alcance</th></tr>
+            <tr><td>Administrador</td><td>Acceso completo, incluida configuración y RGPD</td></tr>
+            <tr><td>Operador</td><td>Operación diaria: cámaras, personas, eventos</td></tr>
+            <tr><td>Consulta</td><td>Solo lectura</td></tr>
+          </table>
+        </div>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px;">La tabla de usuarios muestra email, rol, estado y último acceso, con alta desde <strong>Nuevo usuario</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Umbrales</h3>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:13.5px;">Ajustan la sensibilidad del cotejo facial.</p>
+        <dl class="field-grid">
+          <div class="field"><dt>Umbral positivo</dt><dd>Score igual o mayor = coincidencia positiva (por defecto 0,36)</dd></div>
+          <div class="field"><dt>Umbral de baja confianza</dt><dd>Por debajo, se descarta como desconocido (por defecto 0,25)</dd></div>
+          <div class="field"><dt>Ventana de deduplicación</dt><dd>Segundos para no repetir un evento de la misma persona/cámara (30 s)</dd></div>
+          <div class="field"><dt>FPS por defecto</dt><dd>Cuadros por segundo al añadir una cámara nueva (25)</dd></div>
+          <div class="field"><dt>Umbral por cámara</dt><dd>Permite anular los valores globales para una cámara puntual</dd></div>
+        </dl>
+        <div class="legend" style="margin-top:16px;">
+          <span class="item"><span class="pill muted">Desconocido</span>&lt; 0,25</span>
+          <span class="item"><span class="pill warn">Baja confianza</span>0,25 – 0,36</span>
+          <span class="item"><span class="pill good">Positivo</span>≥ 0,36</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Retención y RGPD</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <tr><th>Tipo de dato</th><th>Retención</th><th>Borrado auto.</th></tr>
+            <tr><td>Evidencia visual (frames y recortes de rostro)</td><td>90 días</td><td><span class="pill good">Activo</span></td></tr>
+            <tr><td>Registros de detección (metadatos)</td><td>365 días</td><td><span class="pill good">Activo</span></td></tr>
+            <tr><td>Imágenes de referencia (galería)</td><td>Hasta baja de la persona</td><td><span class="pill muted">Manual</span></td></tr>
+            <tr><td>Embeddings de galería</td><td>Hasta baja de la persona</td><td><span class="pill muted">Manual</span></td></tr>
+            <tr><td>Registro de auditoría</td><td>2.555 días (~7 años)</td><td><span class="pill good">Activo</span></td></tr>
+          </table>
+        </div>
+        <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px;">Cifrado en reposo con AES-256; se conserva solo el recorte del rostro, nunca el vídeo completo.</p>
+        <div class="callout critical"><strong>Irreversible.</strong> «Ejecutar retención ahora» borra de inmediato toda evidencia, detección o registro de auditoría ya vencido según las políticas de arriba. «Derecho al olvido» elimina para siempre rostros, embeddings y evidencias de una persona concreta, previa confirmación. Ambas acciones quedan auditadas.</div>
+      </div>
+
+      <div class="card">
+        <h3>Webhooks</h3>
+        <dl class="field-grid">
+          <div class="field"><dt>Endpoint</dt><dd>URL propia que recibe la notificación</dd></div>
+          <div class="field"><dt>Secreto de firma (HMAC)</dt><dd>Para verificar que la notificación viene de Protocolo 47; regenerable</dd></div>
+          <div class="field"><dt>Eventos a enviar</dt><dd>Coincidencia positiva y/o baja confianza</dd></div>
+          <div class="field"><dt>Reintentos / timeout</dt><dd>Tolerancia a fallos de entrega</dd></div>
+        </dl>
+        <p style="margin:14px 0 0; color:var(--muted); font-size:13.5px;"><strong>Enviar evento de prueba</strong> dispara una entrega de verificación. La tabla de entregas recientes registra fecha, ID de evento, código HTTP, estado, intentos y latencia.</p>
+      </div>
+
+      <div class="card">
+        <h3>Auditoría</h3>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:13.5px;">Registro inmutable de solo lectura: quién hizo qué, cuándo y desde dónde. Incluye inicios de sesión y acciones sensibles sobre cámaras (alta, baja, edición). Filtrable por usuario y tipo de acción, exportable a CSV.</p>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Protocolo 47 · Enterprise Security — manual generado a partir de la exploración guiada del panel.
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('#tocNav a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.module'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocNav a'));
+  function onScroll() {
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function (s) { if (s.offsetTop <= pos) current = s; });
+    links.forEach(function (l) {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current.id);
+    });
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
